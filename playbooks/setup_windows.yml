@@ -1,0 +1,10 @@
+---
+- name: Prepare web server directories
+  hosts: windows
+
+  tasks:
+
+    - name: Create web root directory
+      ansible.windows.win_file:
+        path: C:\inetpub\devopssite
+        state: directory

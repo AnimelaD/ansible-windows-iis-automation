@@ -1,0 +1,18 @@
+---
+- name: Deploy website
+  hosts: windows
+  vars:
+    company_name: DevOps Automation Lab
+
+  tasks:
+
+    - name: Deploy website template
+      ansible.windows.win_template:
+        src: ../templates/index.html.j2
+        dest: C:\inetpub\wwwroot\index.html
+      notify: restart IIS
+  handlers:
+    - name: restart IIS
+      ansible.windows.win_service:
+        name: W3SVC
+        state: restarted
